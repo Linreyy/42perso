@@ -1,37 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strrchr.c                                       :+:      :+:    :+:   */
+/*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: maramos <maramos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 18:28:15 by maramos           #+#    #+#             */
-/*   Updated: 2026/11/11 12:54:50 by maramos          ###   ########.fr       */
+/*   Created: 2026/12/16 17:03:14 by maramos           #+#    #+#             */
+/*   Updated: 2026/12/16 17:26:29 by maramos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//#include <stdio.h>
-//#include <string.h>
-#include "libft.h"
+#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-char	*ft_strrchr(const char *s, int c)
-{
-	unsigned int	i;
+//# include <stdio.h>
+# include <stdlib.h>
+//# include <fcntl.h>
+# include <unistd.h>
+# include <stddef.h>
 
-	i = 0;
-	while (s[i])
-		i++;
-	while (s[i] != c)
-		i--;
-	if (s[i] == c)
-		return ((char *)&s[i]);
-	return (NULL);
-}
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
-/*int	main(void)
-{
-	const char	s[] = "Good Morning Vietnam";
-	int	c = 't';
-	printf("%s\n", ft_strrchr(s, c));
-	return (0);
-}*/
+char	*get_next_line(int fd);
+char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strchr(const char *s, int c);
+
+#endif
